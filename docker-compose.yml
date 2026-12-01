@@ -1,0 +1,41 @@
+# Single-host Docker Compose deployment.
+#
+# Quick start:
+#   VERSION=1.0.0 docker compose up -d --build
+#
+# Put runtime secrets (AUTODEEP_ADMIN_PASSWORD, AUTODEEP_MASTER_KEY, DEEPAI_MACHINE_ID, etc.)
+# in AUTODEEP_ENV_FILE (default /etc/autodeepai.env, chmod 600).
+services:
+  autodeepai:
+    image: ${AUTODEEP_IMAGE:-autodeepai:local}
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-1.0.0}
+    container_name: autodeepai
+    ports:
+      - "${AUTODEEP_ADDR:-10087}:10087"
+    env_file:
+      - path: ${AUTODEEP_ENV_FILE:-/etc/autodeepai.env}
+        required: false
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
+    environment:
+      AUTODEEP_HOST: 0.0.0.0
+      AUTODEEP_PORT: "10087"
+      AUTODEEP_DATA_PATH: /data/autodeepai-data.json
+    volumes:
+      - ./data:/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:10087/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

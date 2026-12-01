@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>Sign in · AutoDeepAI</title>
+<script src="/js/theme-boot.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body"
+      data-msg-empty="Enter the admin password"
+      data-msg-bad="Incorrect password"
+      data-msg-net="Cannot reach the gateway; make sure the service is still running">
+
+<button class="btn sm login-theme" id="loginTheme" type="button" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+  <svg id="loginThemeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg id="loginThemeSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <span id="loginThemeLabel">Dark</span>
+</button>
+
+<main class="login-card">
+  <div class="login-brand">
+    <span class="brand-mark" aria-hidden="true">
+      <img src="/logo.svg" alt="" width="33" height="31">
+    </span>
+    <div>
+      <div class="brand-name">AutoDeepAI</div>
+      <div class="brand-sub">Gateway Console</div>
+    </div>
+  </div>
+
+  <h1 class="login-title">Sign in</h1>
+  <p class="login-lead">Enter the admin password to manage accounts, keys, and routing.</p>
+
+  <form id="loginForm" novalidate>
+    <label class="login-label" for="loginPw">Password <span class="login-sub">Admin password</span></label>
+    <div class="login-input">
+      <input id="loginPw" name="password" type="password" autocomplete="current-password"
+             placeholder="Enter the admin password" autofocus required>
+      <button class="login-eye" id="loginEye" type="button" aria-label="Show password" aria-pressed="false" title="Show password">
+        <svg id="loginEyeShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg id="loginEyeHide" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      </button>
+    </div>
+    <p class="login-caps hidden" id="loginCaps" role="status">Caps Lock is on</p>
+    <p class="login-err" id="loginErr" role="alert" hidden></p>
+    <button class="btn primary login-submit" id="loginGo" type="submit">Enter console</button>
+  </form>
+
+  <p class="login-hint">
+    Kept only in this tab's <code>sessionStorage</code> and cleared on close. When no admin password is configured, localhost requests pass through automatically.
+  </p>
+</main>
+
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>

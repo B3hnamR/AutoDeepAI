@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>AutoDeepAI Console</title>
+<script src="/js/theme-boot.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="sr-only" href="#content">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="/logo.svg" alt="" width="33" height="31">
+      </span>
+      <div class="brand-text">
+        <div class="brand-name">AutoDeepAI</div>
+        <div class="brand-sub">Gateway Console</div>
+      </div>
+      <button class="side-toggle" id="sideToggle" type="button"
+              title="Collapse / expand sidebar" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button data-tab="overview" class="on" aria-current="page" title="Overview (1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="nav-text">Overview</span>
+      </button>
+      <button data-tab="accounts" title="Accounts (2)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-text">Accounts</span>
+        <span class="nav-pill hidden" id="navAcctBadge"></span>
+      </button>
+      <button data-tab="keys" title="API Keys (3)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3.5"/><path d="M9 15 20 4"/><path d="M17 7l2.5 2.5"/><path d="M14 10l2.5 2.5"/></svg>
+        <span class="nav-text">API Keys</span>
+        <span class="nav-pill hidden" id="navKeysBadge"></span>
+      </button>
+      <button data-tab="logs" title="Logs (4)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 15 4-4 3 3 5-5"/></svg>
+        <span class="nav-text">Logs</span>
+      </button>
+      <button data-tab="settings" title="Settings (5)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span class="nav-text">Settings</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <span id="health" class="badge"><i class="dot"></i><span>Checking…</span></span>
+      <span id="appVersion" class="side-meta mono">AutoDeepAI v1.0.0</span>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="navToggle" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="top-crumb">
+        <span class="top-title" id="topTitle">Overview</span>
+        <span class="top-sync hidden" id="lastSync"></span>
+      </div>
+      <span class="sp"></span>
+      <a class="ver" id="version" href="https://github.com/B3hnamR/AutoDeepAI"
+         target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.51v-1.8c-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.96-.65.07-.64.07-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.33-.27-4.78-1.16-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.34.1-2.78 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.51.1 2.78.67.74 1.08 1.67 1.08 2.82 0 4.04-2.46 4.92-4.8 5.18.38.33.72.97.72 1.96v2.9c0 .28.19.62.73.51A10.5 10.5 0 0 0 12 1.5Z"/></svg>
+      </a>
+      <button class="btn sm" id="logout" type="button" title="Sign out (clears this tab password)">Sign out</button>
+      <button class="btn sm" id="theme" type="button" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button class="btn sm primary" id="refresh" type="button" title="Refresh data (R)">Refresh</button>
+    </header>
+
+    <main class="content" id="content">
+      <section id="tab-overview" class="tab on">
+        <div class="page-head">
+          <div>
+            <h1>Overview</h1>
+            <p class="sub">Pool capacity, cache efficiency, runtime latency and upstream model catalog</p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="refreshModels" type="button">Refresh catalog</button>
+          </div>
+        </div>
+        <div class="cards" id="kpis" aria-busy="true"></div>
+        <div class="panel" id="runtimePanel">
+          <div class="panel-head">
+            <h2>Runtime health</h2>
+            <div class="actions"><span id="runtimeMeta" class="muted mono"></span></div>
+          </div>
+          <div class="runtime-grid" id="runtimeBody"></div>
+          <div class="ep-strip hidden" id="endpointLatency"></div>
+          <div class="hint">In-process metrics (reset on restart): latency per endpoint, check-in blocking, shape fallbacks and top upstream error codes.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Model catalog</h2>
+            <div class="actions">
+              <label class="sr-only" for="modelFilter">Filter models</label>
+              <input id="modelFilter" class="w-200" type="search" placeholder="Search model ID / name…" aria-label="Filter models">
+              <select id="modelBillingFilter" class="w-140" aria-label="Filter by billing tier">
+                <option value="">All tiers</option>
+                <option value="free">Free tier</option>
+                <option value="premier">Premier</option>
+              </select>
+              <span id="modelsMeta" class="muted mono"></span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="modelTable"><thead><tr>
+              <th scope="col" data-sort="id">ID</th><th scope="col" data-sort="name">Name</th><th scope="col" data-sort="billing">Billing</th><th scope="col" data-sort="theos">Theos/req</th><th scope="col" data-sort="theos2">Per-second billing</th><th scope="col" data-sort="context">Context</th><th scope="col" data-sort="max">Max output</th><th scope="col" data-sort="api">Endpoint</th><th scope="col" data-sort="input">Input</th>
+            </tr></thead><tbody id="models"></tbody></table>
+          </div>
+          <div class="hint">Catalog comes from upstream <code>/deepai_code/models</code>; <code>free</code> models receive a daily Theos allowance. Click any model ID to copy.</div>
+        </div>
+      </section>
+
+      <section id="tab-accounts" class="tab">
+        <div class="page-head">
+          <div>
+            <h1>Accounts</h1>
+            <p class="sub">Upstream account pool, Theos quota probes, egress proxies and scheduling state</p>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="oauthLogin" type="button">Browser sign-in</button>
+            <button class="btn" id="importLocal" type="button">Import desktop creds</button>
+            <button class="btn" id="checkinAll" type="button">Refresh all quota</button>
+            <button class="btn btn-menu" id="acctBulk" type="button" aria-haspopup="menu" aria-expanded="false">Bulk actions<svg class="btn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="oauthPanel">
+          <div class="panel-head">
+            <h2>Browser sign-in</h2>
+            <span class="oauth-timer" id="oauthTimer"></span>
+          </div>
+          <div class="oauth-head">
+            <div id="oauthStatus" class="muted fs-12" role="status">Waiting for browser sign-in…</div>
+          </div>
+          <div class="hint">The sign-in page opens in a new tab; use the button below if your popup blocker held it.</div>
+          <div class="oauth-form">
+            <a class="btn" id="oauthOpen" href="/login/open" target="_blank" rel="noopener noreferrer">Open DeepAI sign-in</a>
+          </div>
+          <div class="oauth-row">
+            <input id="oauthLink" readonly spellcheck="false" placeholder="The link appears after a sign-in starts" class="oauth-link" aria-label="One-time sign-in URL">
+            <button class="btn flex-none" id="oauthCopy" type="button">Copy sign-in link</button>
+          </div>
+          <div class="hint">This one-time link can also be opened on another browser or machine that can reach this gateway.</div>
+          <div class="hint mt-14">If the browser callback lands on an unreachable <code>127.0.0.1</code> address (Docker/remote), paste the final callback URL from your address bar below:</div>
+          <textarea id="oauthCallback" spellcheck="false" placeholder="http://127.0.0.1:34105/auth-callback?code=…&amp;state=…" class="oauth-callback" aria-label="Callback URL"></textarea>
+          <div class="row mt-8">
+            <button class="btn primary" id="oauthPaste" type="button">Finish sign-in with pasted URL</button>
+            <button class="btn danger" id="oauthCancel" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Account pool</h2>
+            <div class="actions">
+              <span id="acctSealBadge" class="badge hidden"></span>
+              <label class="inline-field" for="acctSize">Per page
+                <select id="acctSize" class="w-auto">
+                  <option value="20">20</option><option value="50">50</option><option value="100">100</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="filter-bar row" id="acctFilters">
+            <label class="sr-only" for="acctGroup">Group filter</label>
+            <input id="acctGroup" class="w-150" placeholder="Group (blank = all)" aria-label="Group filter">
+            <select id="acctStatus" class="w-140" aria-label="Status filter">
+              <option value="">All statuses</option>
+              <option value="ok">ok</option>
+              <option value="error">error</option>
+              <option value="unknown">untested</option>
+              <option value="blocked">blocked</option>
+            </select>
+            <label class="sr-only" for="acctQuery">Search accounts</label>
+            <input id="acctQuery" class="w-260" type="search" placeholder="Search email / name / key / note (/)" aria-label="Search accounts">
+            <button class="btn" id="acctFilterApply" type="button">Filter</button>
+            <button class="btn" id="acctFilterClear" type="button">Clear</button>
+            <span class="sp"></span>
+            <label class="inline-field" for="acctMask">
+              <input type="checkbox" id="acctMask" class="w-auto"> Mask emails
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table id="acctTable"><thead><tr>
+              <th scope="col" data-sort="account">Account</th><th scope="col" data-sort="group">Group</th><th scope="col" data-sort="source">Source</th><th scope="col">Key</th><th scope="col" data-sort="plan">Plan / verified</th><th scope="col" data-sort="theos">Theos</th><th scope="col" data-sort="status">Status</th><th scope="col" data-sort="failures">Failures</th><th scope="col" data-sort="last_used">Last used</th><th scope="col">Actions</th>
+            </tr></thead><tbody id="accounts"></tbody></table>
+          </div>
+          <div class="row mt-12" id="acctPager">
+            <span id="acctInfo" class="muted fs-11"></span>
+            <span class="sp"></span>
+            <button class="btn sm" id="acctPrev" type="button">Prev</button>
+            <button class="btn sm" id="acctNext" type="button">Next</button>
+          </div>
+          <div class="hint">Credentials are masked in transit; full API keys remain in the local state file (mode 0600). Click an account name or open the menu to inspect full metadata or error details.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Add account manually</h2></div>
+          <div class="row">
+            <label class="sr-only" for="manualName">Account name</label>
+            <input id="manualName" class="w-180" placeholder="Account name (optional)" aria-label="Account name">
+            <label class="sr-only" for="manualGroup">Account group</label>
+            <input id="manualGroup" class="w-150" placeholder="Group (default)" aria-label="Account group">
+            <label class="sr-only" for="manualKey">Account API key</label>
+            <input id="manualKey" class="w-340" placeholder="DeepAI API key (UUID or sk-…)" aria-label="Account API key" autocomplete="off" spellcheck="false">
+            <button class="btn primary" id="addManual" type="button">Add account</button>
+          </div>
+          <div class="hint">Paste an existing DeepAI UUID key. For Google or Apple accounts, use <strong>Browser sign-in</strong> above.</div>
+        </div>
+      </section>
+
+      <section id="tab-keys" class="tab">
+        <div class="page-head">
+          <div>
+            <h1>API keys</h1>
+            <p class="sub">Gateway client credentials; each key can be bound to a dedicated pool group</p>
+          </div>
+        </div>
+
+        <div class="endpoint-banner">
+          <div class="row">
+            <span class="muted fs-12">OpenAI / Anthropic Base URL:</span>
+            <code id="apiBaseUrl">/v1</code>
+          </div>
+          <button class="btn sm" id="copyBaseUrl" type="button">Copy Base URL</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Create API key</h2>
+          </div>
+          <div class="row">
+            <label class="sr-only" for="keyName">Key note</label>
+            <input id="keyName" class="w-210" placeholder="Key note (optional)" aria-label="Key note">
+            <label class="sr-only" for="keyGroup">Key group</label>
+            <input id="keyGroup" class="w-170" placeholder="Group (default: default)" aria-label="Key group">
+            <button class="btn primary" id="addKey" type="button">Create key</button>
+          </div>
+          <div class="hint">Issue separate keys per client or tool so individual callers can be rate-limited or revoked independently.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Issued keys</h2></div>
+          <div class="table-wrap">
+            <table id="keyTable"><thead><tr><th scope="col" data-sort="key">API Keys</th><th scope="col" data-sort="name">Note</th><th scope="col" data-sort="group">Group</th><th scope="col" data-sort="enabled">Status</th><th scope="col" data-sort="requests">Requests</th><th scope="col" data-sort="created">Created</th><th scope="col" data-sort="last_used">Last used</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="keys"></tbody></table>
+          </div>
+          <div class="hint">Keys are masked by default; click <strong>Show</strong> or <strong>Copy</strong> to reveal on demand.<br>
+            When zero keys exist, <code>/v1/*</code> allows unauthenticated calls from localhost.</div>
+        </div>
+      </section>
+
+      <section id="tab-logs" class="tab">
+        <div class="page-head">
+          <div>
+            <h1>Request logs</h1>
+            <p class="sub">Request metadata, cache attribution, and error telemetry (no conversation content)</p>
+          </div>
+          <div class="actions">
+            <select id="logLimit" aria-label="Log limit"><option value="50">Last 50</option><option value="200">Last 200</option><option value="0">All</option></select>
+            <button class="btn" id="logLive" type="button" aria-pressed="false" title="Auto-refresh every 5s while this tab is visible">Live</button>
+            <button class="btn" id="reloadLogs" type="button">Refresh</button>
+            <button class="btn danger" id="clearLogs" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="filter-bar row" id="logFilters">
+            <select id="logEndpoint" class="w-140" aria-label="Endpoint filter">
+              <option value="">All endpoints</option>
+              <option value="chat">chat</option>
+              <option value="responses">responses</option>
+              <option value="messages">messages</option>
+              <option value="audio">audio</option>
+              <option value="theos">theos</option>
+              <option value="usage">usage</option>
+              <option value="web_search">web_search</option>
+              <option value="find_service">find_service</option>
+            </select>
+            <input id="logAccount" class="w-150" placeholder="Account" aria-label="Account filter">
+            <input id="logMinStatus" type="number" min="100" max="599" placeholder="Status ≥" class="w-110" aria-label="Minimum status">
+            <input id="logKeyword" class="w-220" type="search" placeholder="Keyword (error / model) (/)" aria-label="Keyword">
+            <input id="logSince" type="datetime-local" title="Start time" class="w-200" aria-label="Start time">
+            <button class="btn" id="logErrOnly" type="button" aria-pressed="false" title="Toggle status >= 400">Errors only</button>
+            <button class="btn" id="logFilterApply" type="button">Filter</button>
+            <button class="btn" id="logFilterClear" type="button">Reset</button>
+          </div>
+          <div class="summary-strip hidden" id="logsSummary"></div>
+          <div class="table-wrap">
+            <table id="logTable"><thead><tr>
+              <th scope="col" data-sort="time">Time</th><th scope="col" data-sort="endpoint">Endpoint</th><th scope="col" data-sort="model">Model</th><th scope="col" class="col-stream" data-sort="stream">Stream</th><th scope="col" data-sort="status">Status</th><th scope="col" data-sort="latency">Latency</th><th scope="col" data-sort="messages">Msgs</th><th scope="col" class="col-chars" data-sort="chars">Chars</th><th scope="col" data-sort="tokens">Token</th><th scope="col" class="col-cost" data-sort="cost">Cost</th><th scope="col">Session</th><th scope="col" data-sort="account">Account</th><th scope="col" data-sort="err">Error</th>
+            </tr></thead><tbody id="logs"></tbody></table>
+          </div>
+          <div class="hint">Click any log row to inspect full request telemetry (cache hits, body bytes, client UA/IP, full error). Stored in <code>&lt;data file&gt;-logs.jsonl</code>, rotated at 8 MB.</div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab">
+        <div class="page-head">
+          <div>
+            <h1>Settings</h1>
+            <p class="sub">Model routing, timeout budgets, rate limits and admin security</p>
+          </div>
+          <div class="actions">
+            <button class="btn danger" id="clearStats" type="button">Reset stats</button>
+            <button class="btn primary" id="saveSettings" type="button">Save settings</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Model routing &amp; compatibility</h2></div>
+          <div class="grid2">
+            <div><label for="sFallback">Fallback model (blank = catalog default)</label><input id="sFallback" placeholder="glm-5.3-flash"></div>
+            <div>
+              <label for="sStrict">Strict model mode</label>
+              <label class="check-label" for="sStrict">
+                <input type="checkbox" id="sStrict" class="w-auto"> Return 404 on unknown model names instead of silent fallback
+              </label>
+            </div>
+            <div>
+              <label for="sPresetShape">Preset desktop shape</label>
+              <label class="check-label" for="sPresetShape">
+                <input type="checkbox" id="sPresetShape" class="w-auto"> Inject a default system message for callers needing desktop shape, avoiding 400
+              </label>
+            </div>
+          </div>
+          <div class="settings-head">
+            <label for="sAliases">Model aliases (JSON, e.g. <code>{"claude-sonnet-4":"glm-5.3-flash"}</code>)</label>
+            <div class="row">
+              <span id="sAliasesStatus" class="badge json-badge">Valid JSON</span>
+              <button class="btn sm" id="sAliasesFmt" type="button">Format JSON</button>
+            </div>
+          </div>
+          <textarea id="sAliases" spellcheck="false"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Timeouts &amp; context budgets</h2></div>
+          <div class="grid2">
+            <div><label for="sTimeout">Request timeout (s)</label><input id="sTimeout" type="number" min="1"></div>
+            <div><label for="sRetries">Max retries</label><input id="sRetries" type="number" min="1"></div>
+            <div><label for="sNonStream">Non-stream budget (seconds)</label><input id="sNonStream" type="number" min="30" max="600"></div>
+            <div><label for="sStreamIdle">Stream idle timeout (seconds)</label><input id="sStreamIdle" type="number" min="10" max="600"></div>
+            <div><label for="sFirstByte">First-byte timeout (seconds, non-stream)</label><input id="sFirstByte" type="number" min="30" max="600"></div>
+            <div><label for="sCheckinBlock">Check-in budget (ms, 0 = default 10s)</label><input id="sCheckinBlock" type="number" min="0" step="100"></div>
+            <div><label for="sBodyCap">Request body cap (bytes; 0 = default 196608)</label><input id="sBodyCap" type="number" min="0" step="1024"></div>
+            <div>
+              <label for="sBodyCapMode">Body-cap policy</label>
+              <select id="sBodyCapMode">
+                <option value="warn">warn: log only, keep proxying</option>
+                <option value="reject">reject: return 400 at the cap</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Rate limiting, CORS &amp; logs</h2></div>
+          <div class="grid2">
+            <div><label for="sRps">Requests per second per key (0 = unlimited)</label><input id="sRps" type="number" min="0" step="0.1"></div>
+            <div><label for="sBurst">Rate-limit burst (0 = derive from RPS)</label><input id="sBurst" type="number" min="0"></div>
+            <div><label for="sConcurrency">Concurrent requests per key (0 = unlimited)</label><input id="sConcurrency" type="number" min="0"></div>
+            <div><label for="sLogKeep">Log lines kept in memory</label><input id="sLogKeep" type="number" min="1"></div>
+            <div><label for="sCors">CORS allowed origin (comma separated, blank = local only)</label><input id="sCors" placeholder="http://192.168.1.10:8080"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Desktop &amp; system tray</h2></div>
+          <div class="grid2">
+            <div>
+              <label for="sShowInTray">System tray icon</label>
+              <label class="check-label" for="sShowInTray">
+                <input type="checkbox" id="sShowInTray" class="w-auto"> Show AutoDeepAI in the Windows system tray while running
+              </label>
+            </div>
+            <div>
+              <label for="sCloseToTray">Close to tray</label>
+              <label class="check-label" for="sCloseToTray">
+                <input type="checkbox" id="sCloseToTray" class="w-auto"> Hide the window to the system tray instead of exiting when clicking Close
+              </label>
+            </div>
+          </div>
+          <div class="hint">Applies to the Windows desktop app immediately on save. When hidden in the tray, click the tray icon or relaunch the app to restore the window, or choose <strong>Quit AutoDeepAI</strong> from the tray menu to stop the gateway.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Admin security</h2></div>
+          <label for="sPw">Admin password (blank keeps current; required on /login afterwards)</label>
+          <div class="pw-wrap">
+            <input id="sPw" type="password" placeholder="Leave empty to keep" autocomplete="new-password">
+            <button class="pw-eye" id="sPwEye" type="button" aria-label="Show password" aria-pressed="false" title="Show password">
+              <svg id="sPwEyeShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="sPwEyeHide" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

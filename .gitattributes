@@ -1,0 +1,23 @@
+# Normalise line endings: LF in the repository, converted per platform on checkout.
+* text=auto eol=lf
+
+# Go sources forced to LF (go fmt produces noisy diffs under CRLF).
+*.go    text eol=lf diff=golang
+*.mod   text eol=lf
+*.sum   text eol=lf
+
+# Config / docs
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.json    text eol=lf
+.env.example text eol=lf
+
+# Build output and reverse-engineering material: no diffing.
+*.exe   binary
+*.har   binary
+*.png   binary
+*.ico   binary
+
+# No textual diff for runtime data / ledgers (they contain keys and only exist locally).
+*.jsonl -diff

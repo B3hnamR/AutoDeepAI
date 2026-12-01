@@ -1,0 +1,63 @@
+# Build output
+/autodeepai
+/autodeepai.exe
+/register
+/register.exe
+/bin/
+/dist/
+*.exe
+*.out
+*.test
+coverage.out
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Runtime state (contains upstream API keys / passwords - must never be committed)
+/autodeepai-data.json
+/autodeepai-data.json.*
+# Sidecar log/stats files (added after the P0 split, runtime output as well)
+/autodeepai-data-*.json
+/autodeepai-data-*.jsonl
+/data/
+/gw.log
+/*.log
+/*.meta
+
+# Registration ledger / deliverables (contains API keys and passwords)
+/exports/
+/result/
+/test-*.json
+/*.jsonl
+/*.har
+/test-*.jsonl
+/test-*.log
+/regtest.log
+
+# Local testing / reverse-engineering output
+/.console-check.js
+/.recon/
+/deepai.org.har
+# Capture directories: the HARs contain API keys / cookies, never commit them
+/accounts/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+.ruff_cache/
+
+# Local credentials / proxies (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*.json
+
+# Machine-local compose overrides used at deploy time (network / port / image tag)
+/docker-compose.override.yml

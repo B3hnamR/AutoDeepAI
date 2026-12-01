@@ -1,0 +1,13 @@
+.git
+.gitignore
+.github
+autodeepai
+autodeepai.exe
+register.exe
+data
+exports
+result
+test-*
+*.log
+*.har
+.env
