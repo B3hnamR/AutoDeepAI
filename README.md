@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="AutoDeepAI" width="96" height="96">
+<img src="assets/banner.png" alt="AutoDeepAI — Self-hosted OpenAI & Anthropic Gateway for DeepAI Code" width="100%">
 
-# AutoDeepAI
-
-**Self-hosted OpenAI & Anthropic compatible gateway for DeepAI Code models — with a native Windows desktop app, account pooling, quota governance, and an embedded real-time console.**
+<br><br>
 
 [![Version](https://img.shields.io/badge/version-v1.0.0-3b82f6?style=for-the-badge)](https://github.com/B3hnamR/AutoDeepAI/releases)
 [![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
@@ -27,25 +25,6 @@
 ---
 
 > **Disclaimer:** AutoDeepAI is an independent, unofficial project and is not affiliated with or endorsed by DeepAI.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    C["AI Clients & SDKs\n(OpenAI · Anthropic · Claude Code · Cursor)"] -->|Bearer sk-...| GW
-
-    subgraph GW["AutoDeepAI Gateway (127.0.0.1:10087)"]
-        direction TB
-        API["Protocol Layer\n/v1/chat/completions · /v1/responses · /v1/messages"]
-        POOL["Account Pool & Scheduler\nSession Affinity · Failover · Quota Probes · Proxy Binding"]
-        UI["Embedded Web Console / Native WebView2 App\nOverview · Accounts · API Keys · Logs · Settings"]
-        API --> POOL
-    end
-
-    POOL -->|Per-account egress & fingerprint| UP["DeepAI Upstream API"]
-```
-
----
 
 ## Features
 
@@ -212,7 +191,7 @@ Copy `.env.example` to `.env` or set process environment variables (environment 
 
 ```text
 AutoDeepAI/
-├── assets/                   # Application logo & multi-size Windows icon (logo.png, logo.ico)
+├── assets/                   # README banner, app logo & multi-size Windows icon (banner.png, logo.png, logo.ico)
 ├── cmd/
 │   ├── autodeepai/           # Gateway entrypoint, Windows WebView2 desktop app & tray icon
 │   └── probe/                # Diagnostic CLI for probing credentials, catalog & inference
